@@ -1,0 +1,18 @@
+<igx-grid #grid
+    [data]="employees()"
+    [primaryKey]="'id'"
+    [autoGenerate]="false"
+    height="420px"
+    width="100%">
+    <igx-grid-toolbar>
+      <igx-grid-toolbar-actions>
+        <igx-grid-toolbar-exporter [exportCSV]="false" [exportExcel]="false" [exportPDF]="true" filename="employees" (exportStarted)="onExportStarted($event)"></igx-grid-toolbar-exporter>
+      </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+    <igx-column field="id" header="ID" dataType="number" [hidden]="true"></igx-column>
+    <igx-column field="name" header="氏名" dataType="string" [sortable]="true" [resizable]="true"></igx-column>
+    <igx-column field="department" header="部署" dataType="string" [sortable]="true"></igx-column>
+    <igx-column field="position" header="役職" dataType="string" [sortable]="true"></igx-column>
+    <igx-column field="salary" header="給与" dataType="currency" [sortable]="true"></igx-column>
+    <igx-column field="hireDate" header="入社日" dataType="date" [sortable]="true"></igx-column>
+  </igx-grid>
